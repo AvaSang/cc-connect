@@ -30,7 +30,12 @@ bash install.sh
 "$HOME/.local/bin/cc-connect" --config "$HOME/.cc-connect/config.toml" feishu setup
 
 # 绑定已有 app_id 和 app_secret
-"$HOME/.local/bin/cc-connect" --config "$HOME/.cc-connect/config.toml" feishu bind
+"$HOME/.local/bin/cc-connect" --config "$HOME/.cc-connect/config.toml" \
+  feishu bind --app "APP_ID:APP_SECRET"
+
+# setup 也支持直接绑定已有应用
+"$HOME/.local/bin/cc-connect" --config "$HOME/.cc-connect/config.toml" \
+  feishu setup --app "APP_ID:APP_SECRET"
 ```
 
 `feishu new`、`feishu setup` 和 `feishu bind` 均属于本版本原生功能，不需要重新编译。
