@@ -20,11 +20,14 @@ bash install.sh
 
 ## 飞书机器人向导
 
+如果当前 shell 配置了 HTTP/HTTPS 代理，代理可能会对 `accounts.feishu.cn` 返回 403。新建或绑定时可对飞书命令显式绕过代理。
+
 原版二进制内置飞书配置命令。使用 `new` 通过二维码向导新建机器人，使用 `bind` 绑定已有应用，使用 `setup` 自动选择新建或绑定流程。命令会更新指定配置中的飞书平台设置。
 
 ```bash
 # 强制新建飞书机器人，显示二维码并写入配置
-"$HOME/.local/bin/cc-connect" --config "$HOME/.cc-connect/config.toml" feishu new
+env -u HTTP_PROXY -u HTTPS_PROXY -u ALL_PROXY -u http_proxy -u https_proxy -u all_proxy \
+  "$HOME/.local/bin/cc-connect" --config "$HOME/.cc-connect/config.toml" feishu new
 
 # 自动选择新建或绑定流程
 "$HOME/.local/bin/cc-connect" --config "$HOME/.cc-connect/config.toml" feishu setup
