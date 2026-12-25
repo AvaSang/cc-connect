@@ -1,0 +1,22 @@
+# Copy to ~/.cc-connect/config.toml (mode 600). Fill in the four placeholders locally.
+# 此模板适用于原版 CC-Connect。不要把真实凭证粘贴到聊天或提交到 Git。
+language = "zh"
+
+[[projects]]
+name = "cc-connect"
+
+[projects.agent]
+type = "codex"
+
+[projects.agent.options]
+work_dir = "/absolute/path/to/your/project"
+mode = "suggest" # Start read-only. Use "auto-edit" for workspace writes if needed.
+
+[[projects.platforms]]
+type = "feishu"
+
+[projects.platforms.options]
+app_id = "REPLACE_APP_ID"
+app_secret = "REPLACE_APP_SECRET"
+allow_from = "REPLACE_OWNER_OPEN_ID" # Use your user Open ID for this app. Do not use "*".
+enable_feishu_card = true
