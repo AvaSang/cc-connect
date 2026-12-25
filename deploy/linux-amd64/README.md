@@ -18,6 +18,23 @@ bash install.sh
 
 编辑 `~/.cc-connect/config.toml`，填写项目绝对路径、飞书 App ID、App Secret 和本人 Open ID。新配置默认使用只读模式，`allow_from` 限定为本人。新应用需重新获取 Open ID。请勿把登录文件、真实配置或会话目录放进 Git。
 
+## 飞书机器人向导
+
+原版二进制内置飞书配置命令。使用 `new` 通过二维码向导新建机器人，使用 `bind` 绑定已有应用，使用 `setup` 自动选择新建或绑定流程。命令会更新指定配置中的飞书平台设置。
+
+```bash
+# 强制新建飞书机器人，显示二维码并写入配置
+"$HOME/.local/bin/cc-connect" --config "$HOME/.cc-connect/config.toml" feishu new
+
+# 自动选择新建或绑定流程
+"$HOME/.local/bin/cc-connect" --config "$HOME/.cc-connect/config.toml" feishu setup
+
+# 绑定已有 app_id 和 app_secret
+"$HOME/.local/bin/cc-connect" --config "$HOME/.cc-connect/config.toml" feishu bind
+```
+
+`feishu new`、`feishu setup` 和 `feishu bind` 均属于本版本原生功能，不需要重新编译。
+
 ```bash
 "$HOME/.local/bin/cc-connect" doctor --config "$HOME/.cc-connect/config.toml"
 ```
